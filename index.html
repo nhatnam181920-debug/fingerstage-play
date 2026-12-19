@@ -1,0 +1,86 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no"><title>指尖领舞</title><link rel="stylesheet" href="style.css"><style>
+#boot{position:fixed;inset:0;z-index:99;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:#16171c;color:#fff;font-family:'Microsoft YaHei',sans-serif;transition:opacity .28s ease}
+#boot.gone{opacity:0;pointer-events:none}
+#boot strong{font-size:28px;color:#e3ff4f;letter-spacing:2px}
+#boot span{font-size:13px;color:#b8bac5}
+#boot i{display:block;width:180px;height:6px;border-radius:9px;background:#ffffff24;overflow:hidden}
+#boot b{display:block;width:35%;height:100%;background:#e3ff4f;border-radius:9px;animation:bootBar 1.1s ease-in-out infinite}
+@keyframes bootBar{0%{transform:translateX(-100%)}100%{transform:translateX(300%)}}
+</style><link rel="icon" href="data:,"></head>
+<body><div id="boot"><strong>指尖领舞 V5</strong><i><b></b></i><span>正在进入 3D 舞台，马上就好…</span></div><main id="app" data-page="home">
+<div class="wall"><div class="poster">领舞现场</div><div class="paint">✱</div></div><div class="spot"></div><div class="floor"></div><div class="rig"></div><div class="lights"></div>
+<div class="disc"></div><div id="deck"></div><div id="shade"></div><div id="foot0"></div><div id="foot1"></div><div id="foot2"></div><canvas id="set"></canvas><canvas id="fx"></canvas><canvas id="actors"></canvas>
+<header><button id="back" aria-label="返回">‹</button><button id="sound" aria-label="声音">♫</button></header>
+<section id="home"><div class="logo"><strong>指尖领舞</strong><small>全 员 集 合　 /　巡 演 现 场</small></div>
+<div class="menu"><button class="lime" id="start">▶ 开始</button><button id="settings">⚙ 设置</button></div>
+<footer><i></i> 今日主打　<span>REDRED</span></footer></section>
+<section id="songs"><h1>选歌</h1><div id="meta" aria-live="polite"></div><div id="wheel"><button id="up" aria-label="上一首">⌃</button><div id="records">
+</div><button id="down" aria-label="下一首">⌄</button></div>
+<button class="lime go" id="confirmSong">✓ 确定</button></section>
+<section id="pick"><h1>造型工坊</h1><div id="turn"><button id="prev">‹</button><button id="next">›</button></div><b id="look"></b>
+<b id="amount" hidden></b><button id="revert" hidden>单项归零</button><button id="demoLook">试跳</button>
+<div id="editor">
+<nav id="tabs"><button>换角</button><button>换头</button><button>换装</button><button>捏身形</button></nav>
+<div id="choices"></div><div id="custom" hidden><div id="combos"></div><div id="parts"></div><label><span id="low">小</span><input id="slider" type="range" min="-100" max="100" step="1" aria-label="身形调节"><span id="high">大</span></label></div>
+<aside><button id="random">随机搭配</button><button id="undo" hidden>撤回 / 重做</button><span id="tip">左右滑动切换角色</span><button id="resetLook">还原</button></aside></div><div class="levels"><button id="easy">▂▅ 简单</button><button id="hard">▂▅▇ 困难</button></div><button class="lime go" id="dance">▶ 开跳</button></section>
+<section id="play">
+<div id="rail"><canvas id="notes"></canvas></div>
+<header id="headbar">
+<button id="stageBack" aria-label="返回造型">‹</button>
+<div id="count"><span id="mode">连击</span><b id="combo">00</b></div>
+<div id="meter"></div>
+<button id="watch">看示范</button>
+<button id="stageSound" aria-label="静音"><svg viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3Z" fill="currentColor"/><path id="waves" d="M16 9q3 3 0 6M19 6q6 6 0 12"/><path id="muteline" d="M16 9l6 6m0-6-6 6"/></svg></button>
+<button id="stageRestart" aria-label="重来"><svg viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 1 7M4 4v6h6"/></svg></button>
+</header>
+<div id="section"><small id="number"></small><strong id="part"></strong></div>
+<div id="impact"></div>
+<div id="stageJudge" aria-live="polite" aria-atomic="true">
+<div id="gradeMark" aria-hidden="true"><svg id="judgeIcon" viewBox="0 0 48 48"></svg></div>
+<div id="pig" aria-hidden="true"><i class="eye left"></i><i class="eye right"></i><i class="snout"></i><b id="pigThumb">👍</b></div>
+<div id="judgeCopy"><span id="judgeText"></span><small id="judgeSub"></small></div>
+</div>
+<div id="playDeck">
+<div id="song">
+<div id="platter" aria-hidden="true">
+<div id="vinyl"><img id="sleeve" alt=""></div>
+<svg viewBox="0 0 100 100" fill="none"><path d="M96 7L85 59Q84 66 79 71L73 77" stroke="#060708" stroke-width="4"/><path d="M95 7L84 59Q83 66 78 71L72 77" stroke="#cac6be" stroke-width="1.7"/><circle cx="95" cy="7" r="6" fill="#232428" stroke="#555558"/><circle cx="95" cy="7" r="2" fill="#8d8c87"/><path d="M77 72L71 78" stroke="#25262b" stroke-width="7" stroke-linecap="round"/><path d="M75 71L70 76" stroke="#aaa9a4" stroke-width="1.6"/></svg>
+</div>
+<div id="track"><strong id="trackName">REDRED</strong>
+<svg id="waveform" aria-hidden="true" viewBox="0 0 208 26" preserveAspectRatio="none"><defs><path id="signal" d="M2 9v8M6 9v8M10 6v14M14 6v14M18 6v14M22 6v14M26 6v14M30 7v12M34 7v12M38 1v24M42 6v14M46 6v14M50 7v12M54 8v10M58 7v12M62 7v12M66 7v12M70 6v14M74 6v14M78 3v20M82 8v10M86 6v14M90 8v10M94 7v12M98 6v14M102 9v8M106 8v10M110 5v16M114 7v12M118 4v18M122 6v14M126 5v16M130 7v12M134 4v18M138 6v14M142 7v12M146 8v10M150 8v10M154 5v16M158 6v14M162 7v12M166 7v12M170 7v12M174 7v12M178 8v10M182 7v12M186 8v10M190 5v16M194 3v20M198 8v10M202 8v10M206 7v12"/><clipPath id="elapsed"><rect id="progressBar" width="0" height="26"/></clipPath></defs><use href="#signal" stroke="#fff" opacity=".52"/><use href="#signal" stroke="var(--y)" clip-path="url(#elapsed)"/></svg>
+</div>
+<button id="playSong" aria-label="开始跳舞"><svg viewBox="0 0 24 24"><path d="M6 4Q6 2 8 3L21 11Q22.5 12 21 13L8 21Q6 22 6 20Z"/></svg></button>
+</div>
+<div id="difficulty" role="group" aria-label="难度">
+<button id="stageEasy" aria-pressed="true"><i></i>简单<small id="easyCount">69 拍</small></button>
+<button id="stageHard" aria-pressed="false"><i></i>困难<small id="hardCount">132 拍</small></button>
+</div>
+</div>
+<div id="result" aria-live="polite">
+<button id="resultBack" aria-label="返回选歌">‹</button>
+<div id="passFace" role="img" aria-label="身份闪卡"><canvas id="passArt" width="1200" height="1600"></canvas><canvas id="seal" width="620" height="340"></canvas><div class="foil"></div></div>
+<div id="recap">
+<div id="passName"></div>
+<div id="verdict"></div>
+<div id="detail"></div>
+<div id="resultActions">
+<button id="chooseLevel">换难度</button>
+<button id="savePass"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>存卡</button>
+<button id="again">再跳一次</button>
+</div>
+</div>
+<div id="keepPass" hidden>
+<img id="passPng" alt="本局身份闪卡">
+<div>长按图片保存，或直接截图</div>
+<button id="backToScore">返回闪卡</button>
+</div>
+</div>
+</section>
+<dialog id="options"><h2>舞台设置</h2><label>音乐<input type="checkbox" id="musicSwitch" checked></label><label>减少动效<input type="checkbox" id="reduce"></label><p>左右滑动选形象，上下滑动选歌。头像落到判定线时点击同侧，双侧同时出现一起拍；箭头沿方向滑动，长条按住不放。</p><p>键盘 F 左 / J 右，方向键滑动，空格开跳</p><button class="lime" id="close">完成</button></dialog>
+<div id="unsupported" hidden>请使用支持三维渲染的浏览器</div></main>
+<script src="engine.js"></script>
+<script src="library.js"></script>
+<script src="classic-assets.js"></script>
+<script src="stage.js"></script>
+<script src="studio.js"></script>
+<script>(function(){var b=document.getElementById('boot');if(!b)return;var t=setInterval(function(){if(typeof character!=='undefined'&&character.visible){b.classList.add('gone');setTimeout(function(){b.remove()},320);clearInterval(t)}},120);setTimeout(function(){b.classList.add('gone')},8000)})();</script></body></html>
